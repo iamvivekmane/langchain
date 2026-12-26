@@ -1,0 +1,10 @@
+{
+  "title": "review",
+  "description": "schema about reviews",
+  "type": "object",
+  "properties": {
+    "product_name": "string",
+    "price": "integer"
+  },
+  "required": ["product_name"]
+}
