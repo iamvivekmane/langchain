@@ -1,5 +1,3 @@
-import os
-from langchain_classic.document_loaders import PyPDFLoader
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from dotenv import load_dotenv
 from langchain_chroma import Chroma
@@ -38,9 +36,34 @@ vector_store = Chroma(
     collection_name="sample"
 )
 
+# CREATE
+# add documents to vector store
+# vector_store.add_documents(docs)
 
 
+# READ
+# # search documents
+# # k controls how much similar documents to return
+# query1 = vector_store.similarity_search(query='who is the best batsmen',k=1)
+
+# search docuements with score 
+# the lesser the score the closer the similar document with the query
+# score shows the distance
+# query2 = vector_store.similarity_search_with_score(query='who is the best bowler',k=1)
+# print(query2)
 
 
+# UPDATE
+# update the document with the id
+# updated_doc = Document(
+#     page_content="Known for his sharp cricketing brain, Jasprit Bumrah leads India's pace attack across formats. Batters struggle to read his slower balls and bouncers, and captains trust him when a match is on the line.",
+#     metadata={"team": "Mumbai Indians"}
+# )
+
+# vector_store.update_document(document_id='fc7f579f-113f-47c0-957c-2cde7084218e',document=updated_doc)
 
 
+# DELETE
+vector_store.delete(ids=['4f71b43c-bce0-4bbe-890d-2cafce4409be'])
+
+print(vector_store.get(include=['embeddings','documents','metadatas']))
