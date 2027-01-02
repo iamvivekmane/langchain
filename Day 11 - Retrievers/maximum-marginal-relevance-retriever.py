@@ -7,7 +7,6 @@ from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
-
 load_dotenv()
 
 llm = ChatOpenAI(
@@ -18,10 +17,6 @@ llm = ChatOpenAI(
 
 parser = StrOutputParser()
 
-
-
-
-# Step 1: Your source documents
 docs = [
     Document(page_content='LangChain makes it easy to work with LLMs.'),
     Document(page_content='LangChain is used to build LLM based applications.'),
@@ -31,16 +26,13 @@ docs = [
     Document(page_content='LangChain supports Chroma, FAISS, Pinecone, and more.'),
 ]
 
-# Step 2 : Initialize embedding model
 embedding_model = GoogleGenerativeAIEmbeddings(model='gemini-embedding-001')
 
-# Step 3 : Create chroma vector store in memory
 vector_store = FAISS.from_documents(
     documents = docs,
     embedding = embedding_model,
 )
 
-# Step 4 : convert vector store into a retriever
 retriever = vector_store.as_retriever(
     search_type='mmr', # it enables mmr
     search_kwargs={'k':3,'lambda_mult':1})
